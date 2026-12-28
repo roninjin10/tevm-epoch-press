@@ -1,5 +1,5 @@
 {
-  "name": "tevm-project",
+  "name": "tevm-epoch-press",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -7,7 +7,12 @@
     "node": ">=24"
   },
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "compile": "node scripts/compile.mjs",
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/compile.mjs --check && npm test && npm run build && node scripts/browser.mjs",
+    "start": "node scripts/serve.mjs",
+    "press": "node scripts/press.mjs"
   },
   "dependencies": {
     "@tevm/memory-client": "1.0.0-next.148",
@@ -76,9 +81,20 @@
     "@tevm/webpack-plugin": "1.0.0-next.148",
     "viem": "$viem",
     "ws": "8.23.1",
-    "glob": "11.1.0",
+    "glob": "15.0.17",
     "tmp": "0.2.7",
     "effect": "^3.21.0",
-    "vitest": "^4.1.0"
+    "vitest": "^4.1.0",
+    "minimatch": "11.0.28"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "5.2.8",
+    "@fontsource-variable/source-serif-4": "5.2.9",
+    "buffer": "6.0.3",
+    "esbuild": "0.28.2",
+    "events": "3.3.0",
+    "playwright-core": "1.64.1",
+    "process": "0.11.10",
+    "solc": "0.8.30"
   }
 }
